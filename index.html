@@ -1,0 +1,1994 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Farhan Futbol Stream - Live Football Streaming Portal</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #0a1929 0%, #0d1b2a 100%);
+            color: #e0e0e0;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        /* Header Styles */
+        header {
+            background: linear-gradient(90deg, #1a237e 0%, #0d47a1 100%);
+            border-bottom: 3px solid #ff9800;
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .logo-icon {
+            color: #ff9800;
+            font-size: 2.2rem;
+            font-weight: 900;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+        
+        .logo-text {
+            font-size: 2rem;
+            font-weight: 800;
+            background: linear-gradient(to right, #ff9800, #ffeb3b);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+            letter-spacing: 0.5px;
+        }
+        
+        .logo-subtext {
+            font-size: 0.9rem;
+            color: #bbdefb;
+            margin-top: -5px;
+            font-weight: 500;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 25px;
+        }
+        
+        .nav-links a {
+            color: #e3f2fd;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: all 0.3s;
+            padding: 8px 15px;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .nav-links a:hover, .nav-links a.active {
+            color: #ff9800;
+            background-color: rgba(255, 152, 0, 0.15);
+            transform: translateY(-2px);
+        }
+        
+        .nav-links i {
+            font-size: 1.1rem;
+        }
+        
+        .user-controls {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .btn {
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(to right, #ff9800, #ff5722);
+            color: white;
+            box-shadow: 0 4px 8px rgba(255, 87, 34, 0.3);
+        }
+        
+        .btn-primary:hover {
+            background: linear-gradient(to right, #f57c00, #f4511e);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(255, 87, 34, 0.4);
+        }
+        
+        .btn-outline {
+            background-color: transparent;
+            color: #bbdefb;
+            border: 2px solid #64b5f6;
+        }
+        
+        .btn-outline:hover {
+            background-color: rgba(100, 181, 246, 0.1);
+            border-color: #ff9800;
+            color: #ff9800;
+        }
+        
+        /* Streaming Platforms Bar */
+        .platforms-bar {
+            background: linear-gradient(90deg, #1e3c72 0%, #2a5298 100%);
+            padding: 15px 0;
+            margin: 10px 0 25px;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+            border: 1px solid #3949ab;
+        }
+        
+        .platforms-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+        
+        .platform-link {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-decoration: none;
+            color: white;
+            transition: all 0.3s;
+            padding: 10px 15px;
+            border-radius: 8px;
+            min-width: 100px;
+        }
+        
+        .platform-link:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+            transform: translateY(-5px);
+        }
+        
+        .platform-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            margin-bottom: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+        }
+        
+        .peacock {
+            background: linear-gradient(135deg, #ff375f 0%, #ff2e5f 100%);
+            color: white;
+        }
+        
+        .fubo {
+            background: linear-gradient(135deg, #00a8ff 0%, #0097e6 100%);
+            color: white;
+        }
+        
+        .max {
+            background: linear-gradient(135deg, #00b894 0%, #00a085 100%);
+            color: white;
+        }
+        
+        .nbc {
+            background: linear-gradient(135deg, #e84118 0%, #c23616 100%);
+            color: white;
+        }
+        
+        .espn {
+            background: linear-gradient(135deg, #ff0000 0%, #cc0000 100%);
+            color: white;
+        }
+        
+        .platform-name {
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-align: center;
+        }
+        
+        /* Main Content Layout */
+        .main-content {
+            display: flex;
+            gap: 25px;
+            margin-top: 10px;
+        }
+        
+        .sidebar {
+            width: 300px;
+            background: linear-gradient(180deg, #1a237e 0%, #283593 100%);
+            border-radius: 12px;
+            padding: 25px;
+            height: fit-content;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+            border: 1px solid #3949ab;
+        }
+        
+        .sidebar h3 {
+            color: #ffeb3b;
+            margin-bottom: 20px;
+            font-size: 1.3rem;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #ff9800;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .sidebar h3 i {
+            color: #ff9800;
+        }
+        
+        .sidebar-menu {
+            list-style: none;
+        }
+        
+        .sidebar-menu li {
+            margin-bottom: 12px;
+        }
+        
+        .sidebar-menu a {
+            color: #e3f2fd;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 15px;
+            border-radius: 8px;
+            transition: all 0.3s;
+            font-weight: 500;
+        }
+        
+        .sidebar-menu a:hover, .sidebar-menu a.active {
+            background: linear-gradient(90deg, rgba(255, 152, 0, 0.2) 0%, rgba(255, 152, 0, 0.1) 100%);
+            color: #ffeb3b;
+            transform: translateX(5px);
+            border-left: 4px solid #ff9800;
+        }
+        
+        .sidebar-menu i {
+            width: 24px;
+            text-align: center;
+            font-size: 1.2rem;
+        }
+        
+        .content-area {
+            flex: 1;
+        }
+        
+        /* Video Player Section */
+        .video-section {
+            background: linear-gradient(135deg, #1a237e 0%, #283593 100%);
+            border-radius: 12px;
+            overflow: hidden;
+            margin-bottom: 25px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+            border: 1px solid #3949ab;
+        }
+        
+        .video-container {
+            position: relative;
+            padding-top: 56.25%; /* 16:9 Aspect Ratio */
+            background-color: #000;
+        }
+        
+        .video-placeholder {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #0d1b2a 0%, #1a237e 100%);
+            color: white;
+        }
+        
+        .video-placeholder i {
+            font-size: 5rem;
+            color: #ff9800;
+            margin-bottom: 25px;
+            text-shadow: 0 4px 8px rgba(0, 0, 0, 0.5);
+        }
+        
+        .video-placeholder h3 {
+            font-size: 2.2rem;
+            margin-bottom: 15px;
+            background: linear-gradient(to right, #ff9800, #ffeb3b);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-align: center;
+        }
+        
+        .video-placeholder p {
+            color: #bbdefb;
+            margin-bottom: 25px;
+            text-align: center;
+            max-width: 600px;
+            padding: 0 20px;
+            font-size: 1.1rem;
+            line-height: 1.5;
+        }
+        
+        .video-controls {
+            display: flex;
+            justify-content: space-between;
+            padding: 18px 25px;
+            background: rgba(26, 35, 126, 0.9);
+            border-top: 2px solid #3949ab;
+        }
+        
+        .video-info h4 {
+            font-size: 1.4rem;
+            margin-bottom: 8px;
+            color: #ffeb3b;
+        }
+        
+        .video-info p {
+            color: #bbdefb;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .video-info i {
+            color: #ff9800;
+        }
+        
+        .quality-controls {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .quality-controls span {
+            color: #bbdefb;
+            font-weight: 500;
+        }
+        
+        .quality-btn {
+            padding: 8px 16px;
+            background-color: #3949ab;
+            color: #e3f2fd;
+            border-radius: 6px;
+            border: none;
+            cursor: pointer;
+            font-size: 0.95rem;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        
+        .quality-btn:hover {
+            background-color: #303f9f;
+            transform: translateY(-2px);
+        }
+        
+        .quality-btn.active {
+            background: linear-gradient(to right, #ff9800, #ff5722);
+            color: white;
+            box-shadow: 0 4px 8px rgba(255, 87, 34, 0.3);
+        }
+        
+        /* Matches Section */
+        .matches-section {
+            background: linear-gradient(135deg, #1a237e 0%, #283593 100%);
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+            border: 1px solid #3949ab;
+        }
+        
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #3949ab;
+        }
+        
+        .section-title {
+            font-size: 1.6rem;
+            color: #ffeb3b;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .section-title i {
+            color: #ff9800;
+        }
+        
+        .match-count {
+            background: linear-gradient(to right, #ff9800, #ff5722);
+            color: white;
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 1rem;
+            font-weight: 700;
+            box-shadow: 0 4px 8px rgba(255, 87, 34, 0.3);
+        }
+        
+        .matches-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 20px;
+        }
+        
+        .match-card {
+            background: linear-gradient(135deg, #283593 0%, #3949ab 100%);
+            border-radius: 10px;
+            padding: 20px;
+            transition: all 0.3s;
+            cursor: pointer;
+            border-left: 5px solid #ff9800;
+            border-top: 1px solid #5c6bc0;
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+        }
+        
+        .match-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 20px rgba(0, 0, 0, 0.3);
+            border-left-color: #ffeb3b;
+        }
+        
+        .match-card.live {
+            border-left-color: #4caf50;
+        }
+        
+        .match-card.upcoming {
+            border-left-color: #ff9800;
+        }
+        
+        .match-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .match-sport {
+            color: #bbdefb;
+            font-size: 0.95rem;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .match-sport i {
+            color: #ff9800;
+        }
+        
+        .match-time {
+            background-color: #1a237e;
+            color: #ffeb3b;
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            border: 1px solid #3949ab;
+        }
+        
+        .match-teams {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .team {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex: 1;
+        }
+        
+        .team:last-child {
+            justify-content: flex-end;
+        }
+        
+        .team-logo {
+            width: 36px;
+            height: 36px;
+            background: linear-gradient(135deg, #1a237e 0%, #3949ab 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            font-weight: 700;
+            color: #ffeb3b;
+            border: 2px solid #ff9800;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+        
+        .team-name {
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: #e3f2fd;
+        }
+        
+        .vs {
+            color: #ff9800;
+            font-weight: 900;
+            font-size: 1.3rem;
+            margin: 0 15px;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+        }
+        
+        .match-status {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid #3949ab;
+        }
+        
+        .live-badge {
+            background: linear-gradient(to right, #4caf50, #8bc34a);
+            color: white;
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            box-shadow: 0 4px 8px rgba(76, 175, 80, 0.3);
+        }
+        
+        .upcoming-badge {
+            background: linear-gradient(to right, #ff9800, #ffb74d);
+            color: white;
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            box-shadow: 0 4px 8px rgba(255, 152, 0, 0.3);
+        }
+        
+        .watch-btn {
+            background: linear-gradient(to right, #ff9800, #ff5722);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 4px 8px rgba(255, 87, 34, 0.3);
+        }
+        
+        .watch-btn:hover {
+            background: linear-gradient(to right, #f57c00, #f4511e);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(255, 87, 34, 0.4);
+        }
+        
+        /* Platform Badges */
+        .platform-badges {
+            display: flex;
+            gap: 8px;
+            margin-top: 12px;
+            flex-wrap: wrap;
+        }
+        
+        .platform-badge {
+            padding: 4px 10px;
+            border-radius: 15px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .platform-badge:hover {
+            transform: translateY(-2px);
+        }
+        
+        .badge-peacock {
+            background-color: rgba(255, 55, 95, 0.2);
+            color: #ff375f;
+            border: 1px solid #ff375f;
+        }
+        
+        .badge-peacock:hover {
+            background-color: rgba(255, 55, 95, 0.3);
+        }
+        
+        .badge-fubo {
+            background-color: rgba(0, 168, 255, 0.2);
+            color: #00a8ff;
+            border: 1px solid #00a8ff;
+        }
+        
+        .badge-fubo:hover {
+            background-color: rgba(0, 168, 255, 0.3);
+        }
+        
+        .badge-max {
+            background-color: rgba(0, 184, 148, 0.2);
+            color: #00b894;
+            border: 1px solid #00b894;
+        }
+        
+        .badge-max:hover {
+            background-color: rgba(0, 184, 148, 0.3);
+        }
+        
+        .badge-nbc {
+            background-color: rgba(232, 65, 24, 0.2);
+            color: #e84118;
+            border: 1px solid #e84118;
+        }
+        
+        .badge-nbc:hover {
+            background-color: rgba(232, 65, 24, 0.3);
+        }
+        
+        .badge-espn {
+            background-color: rgba(255, 0, 0, 0.2);
+            color: #ff0000;
+            border: 1px solid #ff0000;
+        }
+        
+        .badge-espn:hover {
+            background-color: rgba(255, 0, 0, 0.3);
+        }
+        
+        /* Platform Links Container */
+        .platform-links-container {
+            margin-top: 15px;
+            padding: 15px;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 8px;
+            border-left: 4px solid #ff9800;
+        }
+        
+        .platform-links-container h5 {
+            color: #ffeb3b;
+            margin-bottom: 10px;
+            font-size: 1rem;
+        }
+        
+        .platform-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        .platform-link-btn {
+            padding: 8px 15px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.85rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s;
+        }
+        
+        .platform-link-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+        
+        .link-peacock {
+            background-color: #ff375f;
+            color: white;
+        }
+        
+        .link-fubo {
+            background-color: #00a8ff;
+            color: white;
+        }
+        
+        .link-max {
+            background-color: #00b894;
+            color: white;
+        }
+        
+        .link-nbc {
+            background-color: #e84118;
+            color: white;
+        }
+        
+        .link-espn {
+            background-color: #ff0000;
+            color: white;
+        }
+        
+        /* Floating Player */
+        .floating-player {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            width: 340px;
+            background: linear-gradient(135deg, #1a237e 0%, #283593 100%);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            display: none;
+            border: 2px solid #ff9800;
+        }
+        
+        .floating-player.active {
+            display: block;
+            animation: floatIn 0.5s ease-out;
+        }
+        
+        @keyframes floatIn {
+            from {
+                transform: translateY(100px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+        
+        .floating-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 18px;
+            background: linear-gradient(to right, #ff9800, #ff5722);
+            color: white;
+            font-weight: 600;
+        }
+        
+        .floating-video {
+            height: 190px;
+            background: linear-gradient(135deg, #0d1b2a 0%, #1a237e 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+        }
+        
+        /* Footer */
+        footer {
+            background: linear-gradient(90deg, #1a237e 0%, #0d47a1 100%);
+            padding: 35px 0;
+            margin-top: 40px;
+            border-top: 3px solid #ff9800;
+        }
+        
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .footer-links {
+            display: flex;
+            gap: 25px;
+        }
+        
+        .footer-links a {
+            color: #bbdefb;
+            text-decoration: none;
+            transition: all 0.3s;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .footer-links a:hover {
+            color: #ffeb3b;
+            transform: translateY(-2px);
+        }
+        
+        .copyright {
+            color: #90caf9;
+            font-size: 0.95rem;
+            text-align: right;
+        }
+        
+        .version {
+            color: #ffeb3b;
+            font-weight: 600;
+            margin-top: 5px;
+        }
+        
+        /* Platform Modal */
+        .platform-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .platform-modal.active {
+            display: flex;
+        }
+        
+        .modal-content {
+            background: linear-gradient(135deg, #1a237e 0%, #283593 100%);
+            border-radius: 15px;
+            width: 90%;
+            max-width: 600px;
+            padding: 30px;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.5);
+            border: 2px solid #ff9800;
+            position: relative;
+        }
+        
+        .modal-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .modal-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+        }
+        
+        .modal-title {
+            font-size: 1.8rem;
+            color: #ffeb3b;
+        }
+        
+        .modal-body {
+            color: #bbdefb;
+            line-height: 1.6;
+            margin-bottom: 25px;
+        }
+        
+        .modal-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: none;
+            border: none;
+            color: #bbdefb;
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+        
+        .modal-close:hover {
+            color: #ff9800;
+        }
+        
+        .modal-link {
+            display: inline-block;
+            background: linear-gradient(to right, #ff9800, #ff5722);
+            color: white;
+            padding: 12px 25px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            margin-top: 15px;
+            transition: all 0.3s;
+        }
+        
+        .modal-link:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 15px rgba(255, 87, 34, 0.4);
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 1200px) {
+            .main-content {
+                flex-direction: column;
+            }
+            
+            .sidebar {
+                width: 100%;
+            }
+            
+            .matches-container {
+                grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            }
+        }
+        
+        @media (max-width: 992px) {
+            .header-container {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .platforms-container {
+                gap: 15px;
+            }
+            
+            .footer-content {
+                flex-direction: column;
+                gap: 20px;
+                text-align: center;
+            }
+            
+            .footer-links {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .matches-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .video-controls {
+                flex-direction: column;
+                gap: 20px;
+                align-items: flex-start;
+            }
+            
+            .floating-player {
+                width: 300px;
+                right: 15px;
+                bottom: 15px;
+            }
+            
+            .platform-links {
+                flex-direction: column;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .logo {
+                flex-direction: column;
+                text-align: center;
+                gap: 5px;
+            }
+            
+            .nav-links {
+                gap: 10px;
+            }
+            
+            .nav-links a {
+                padding: 6px 10px;
+                font-size: 0.9rem;
+            }
+            
+            .btn {
+                padding: 8px 15px;
+                font-size: 0.9rem;
+            }
+            
+            .video-placeholder h3 {
+                font-size: 1.8rem;
+            }
+            
+            .video-placeholder i {
+                font-size: 4rem;
+            }
+            
+            .floating-player {
+                width: 280px;
+            }
+            
+            .platform-link {
+                min-width: 80px;
+                padding: 8px 10px;
+            }
+            
+            .platform-icon {
+                width: 40px;
+                height: 40px;
+                font-size: 1.5rem;
+            }
+        }
+        
+        /* Pulse animation for live badge */
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(76, 175, 80, 0.7); }
+            70% { box-shadow: 0 0 0 10px rgba(76, 175, 80, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(76, 175, 80, 0); }
+        }
+        
+        .live-badge {
+            animation: pulse 2s infinite;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-futbol"></i> FF
+                </div>
+                <div>
+                    <div class="logo-text">Farhan Futbol Stream</div>
+                    <div class="logo-subtext">Direct Streaming Portal for Live Football</div>
+                </div>
+            </div>
+            
+            <nav class="nav-links">
+                <a href="#" class="active"><i class="fas fa-globe"></i> All</a>
+                <a href="#"><i class="fas fa-futbol"></i> Football</a>
+                <a href="#"><i class="fas fa-baseball-ball"></i> Cricket</a>
+                <a href="#"><i class="fas fa-boxing-glove"></i> Boxing</a>
+                <a href="#"><i class="fas fa-basketball-ball"></i> Basketball</a>
+                <a href="#"><i class="fas fa-flag-checkered"></i> Formula 1</a>
+                <a href="#"><i class="fas fa-star"></i> Only</a>
+            </nav>
+            
+            <div class="user-controls">
+                <button class="btn btn-outline"><i class="fas fa-users"></i> Join Us</button>
+                <button class="btn btn-primary" id="exit-btn"><i class="fas fa-sign-out-alt"></i> Exit</button>
+            </div>
+        </div>
+    </header>
+    
+    <!-- Streaming Platforms Bar -->
+    <div class="container platforms-bar">
+        <div class="platforms-container">
+            <a href="https://www.peacocktv.com" target="_blank" class="platform-link">
+                <div class="platform-icon peacock">
+                    <i class="fas fa-feather-alt"></i>
+                </div>
+                <div class="platform-name">Peacock TV</div>
+            </a>
+            
+            <a href="https://www.fubo.tv" target="_blank" class="platform-link">
+                <div class="platform-icon fubo">
+                    <i class="fas fa-tv"></i>
+                </div>
+                <div class="platform-name">Fubo TV</div>
+            </a>
+            
+            <a href="https://www.max.com" target="_blank" class="platform-link">
+                <div class="platform-icon max">
+                    <i class="fas fa-play-circle"></i>
+                </div>
+                <div class="platform-name">Max</div>
+            </a>
+            
+            <a href="https://www.nbc.com/universo" target="_blank" class="platform-link">
+                <div class="platform-icon nbc">
+                    <i class="fas fa-globe-americas"></i>
+                </div>
+                <div class="platform-name">NBC Universo</div>
+            </a>
+            
+            <a href="https://www.espn.com/watch" target="_blank" class="platform-link">
+                <div class="platform-icon espn">
+                    <i class="fas fa-tv"></i>
+                </div>
+                <div class="platform-name">ESPN+</div>
+            </a>
+        </div>
+    </div>
+    
+    <div class="container">
+        <div class="main-content">
+            <!-- Sidebar -->
+            <aside class="sidebar">
+                <h3><i class="fas fa-stream"></i> Navigation</h3>
+                <ul class="sidebar-menu">
+                    <li><a href="#" class="active"><i class="fas fa-wifi"></i> Live (33)</a></li>
+                    <li><a href="#"><i class="fas fa-clock"></i> Upcoming (100)</a></li>
+                    <li><a href="#"><i class="fas fa-flag-checkered"></i> Finished (0)</a></li>
+                    <li><a href="#"><i class="fas fa-list"></i> Playlists</a></li>
+                    <li><a href="#" id="toggle-floating-player"><i class="fas fa-tv"></i> Floating Player</a></li>
+                    <li><a href="#"><i class="fas fa-cog"></i> Video Quality Setting</a></li>
+                    <li><a href="#"><i class="fas fa-users"></i> Join Us</a></li>
+                    <li><a href="#" id="sidebar-exit-btn"><i class="fas fa-sign-out-alt"></i> Exit</a></li>
+                </ul>
+                
+                <h3 style="margin-top: 30px;"><i class="fas fa-bolt"></i> Quick Links</h3>
+                <ul class="sidebar-menu">
+                    <li><a href="#"><i class="fas fa-trophy"></i> Team League</a></li>
+                    <li><a href="#"><i class="fas fa-bullseye"></i> Goal Rush</a></li>
+                    <li><a href="#"><i class="fas fa-users"></i> Manchester United</a></li>
+                    <li><a href="#"><i class="fas fa-users"></i> Leeds United</a></li>
+                    <li><a href="#"><i class="fas fa-users"></i> Newcastle United</a></li>
+                    <li><a href="#"><i class="fas fa-users"></i> SC Freiburg</a></li>
+                    <li><a href="#"><i class="fas fa-users"></i> West Bromwich</a></li>
+                </ul>
+                
+                <div style="margin-top: 30px; padding: 15px; background: rgba(255, 152, 0, 0.1); border-radius: 8px; border-left: 4px solid #ff9800;">
+                    <h4 style="color: #ffeb3b; margin-bottom: 10px; font-size: 1.1rem;"><i class="fas fa-info-circle"></i> Stream Info</h4>
+                    <p style="color: #bbdefb; font-size: 0.9rem; line-height: 1.5;">Click on any match to see direct streaming links to Peacock, Fubo, Max, NBC Universo, and ESPN+.</p>
+                </div>
+            </aside>
+            
+            <!-- Main Content Area -->
+            <main class="content-area">
+                <!-- Video Player Section -->
+                <section class="video-section">
+                    <div class="video-container">
+                        <div class="video-placeholder" id="main-video">
+                            <i class="fas fa-futbol"></i>
+                            <h3>Farhan Futbol Streaming Portal</h3>
+                            <p>Click on any football match below to see direct streaming links to Peacock, Fubo, Max, NBC Universo, and ESPN+. All links open in new tabs.</p>
+                            <div class="platform-links-container" style="margin-top: 20px; text-align: center;">
+                                <h5 style="margin-bottom: 15px;">Direct Platform Links:</h5>
+                                <div class="platform-links" style="justify-content: center;">
+                                    <a href="https://www.peacocktv.com" target="_blank" class="platform-link-btn link-peacock">
+                                        <i class="fas fa-feather-alt"></i> Peacock TV
+                                    </a>
+                                    <a href="https://www.fubo.tv" target="_blank" class="platform-link-btn link-fubo">
+                                        <i class="fas fa-tv"></i> Fubo TV
+                                    </a>
+                                    <a href="https://www.max.com" target="_blank" class="platform-link-btn link-max">
+                                        <i class="fas fa-play-circle"></i> Max
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="video-controls">
+                        <div class="video-info">
+                            <h4 id="current-match">Select a Match to Stream</h4>
+                            <p id="current-match-info"><i class="fas fa-futbol"></i> Click any match below for direct streaming links</p>
+                            <div class="platform-badges" id="current-platforms">
+                                <!-- Platforms will be added here -->
+                            </div>
+                            <div class="platform-links-container" id="stream-links" style="display: none;">
+                                <h5>Stream this match on:</h5>
+                                <div class="platform-links" id="platform-links-list">
+                                    <!-- Platform links will be added here -->
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="quality-controls">
+                            <span>Stream Quality:</span>
+                            <button class="quality-btn active">HD 1080p</button>
+                            <button class="quality-btn">HD 720p</button>
+                            <button class="quality-btn">SD 480p</button>
+                            <button class="quality-btn">Low 360p</button>
+                        </div>
+                    </div>
+                </section>
+                
+                <!-- Live Matches Section -->
+                <section class="matches-section">
+                    <div class="section-header">
+                        <h2 class="section-title"><i class="fas fa-wifi"></i> Live Now (33)</h2>
+                        <div class="match-count">33 Matches</div>
+                    </div>
+                    
+                    <div class="matches-container" id="live-matches">
+                        <!-- Live matches will be populated by JavaScript -->
+                    </div>
+                </section>
+                
+                <!-- Upcoming Matches Section -->
+                <section class="matches-section">
+                    <div class="section-header">
+                        <h2 class="section-title"><i class="fas fa-clock"></i> Upcoming (100)</h2>
+                        <div class="match-count">100 Matches</div>
+                    </div>
+                    
+                    <div class="matches-container" id="upcoming-matches">
+                        <!-- Upcoming matches will be populated by JavaScript -->
+                    </div>
+                </section>
+                
+                <!-- Platform Integration Section -->
+                <section class="matches-section">
+                    <div class="section-header">
+                        <h2 class="section-title"><i class="fas fa-plug"></i> Platform Integration</h2>
+                        <div class="match-count">5 Platforms</div>
+                    </div>
+                    <div style="padding: 20px; color: #bbdefb; line-height: 1.6;">
+                        <p>Farhan Futbol Stream provides direct links to the top football streaming platforms:</p>
+                        <ul style="margin: 15px 0 15px 20px;">
+                            <li><strong><a href="https://www.peacocktv.com" target="_blank" style="color: #ff375f;">Peacock TV</a>:</strong> Premier League, La Liga, Serie A matches</li>
+                            <li><strong><a href="https://www.fubo.tv" target="_blank" style="color: #00a8ff;">Fubo TV</a>:</strong> Live sports including Premier League, La Liga, Bundesliga</li>
+                            <li><strong><a href="https://www.max.com" target="_blank" style="color: #00b894;">Max</a>:</strong> Champions League, Europa League coverage</li>
+                            <li><strong><a href="https://www.nbc.com/universo" target="_blank" style="color: #e84118;">NBC Universo</a>:</strong> Spanish-language football coverage</li>
+                            <li><strong><a href="https://www.espn.com/watch" target="_blank" style="color: #ff0000;">ESPN+</a>:</strong> Bundesliga, FA Cup, Carabao Cup, MLS</li>
+                        </ul>
+                        <p>Click on any platform icon above to go directly to the streaming service.</p>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+    
+    <!-- Floating Player -->
+    <div class="floating-player" id="floating-player">
+        <div class="floating-header">
+            <span><i class="fas fa-wifi"></i> Live: Select a Match</span>
+            <button id="close-floating" style="background: none; border: none; color: white; cursor: pointer;">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="floating-video">
+            <div style="text-align: center;">
+                <i class="fas fa-futbol" style="font-size: 3rem; color: #ff9800; margin-bottom: 15px;"></i>
+                <div style="color: #ffeb3b; font-weight: 600;">Floating Player</div>
+                <div style="color: #bbdefb; font-size: 0.9rem; margin-top: 5px;">Select a match to stream</div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Platform Modals -->
+    <div class="platform-modal" id="peacock-modal">
+        <div class="modal-content">
+            <button class="modal-close" data-platform="peacock">&times;</button>
+            <div class="modal-header">
+                <div class="modal-icon peacock">
+                    <i class="fas fa-feather-alt"></i>
+                </div>
+                <h2 class="modal-title">Peacock TV</h2>
+            </div>
+            <div class="modal-body">
+                <p>Peacock TV is NBCUniversal's streaming service offering live sports including Premier League matches, select La Liga and Serie A games, and more.</p>
+                <p><strong>Football Content:</strong> Premier League, La Liga, Serie A, EFL Championship</p>
+                <p><strong>Price:</strong> Premium: $5.99/month, Premium Plus: $11.99/month</p>
+                <p>Peacock offers both live matches and on-demand replays of Premier League games.</p>
+            </div>
+            <a href="https://www.peacocktv.com" target="_blank" class="modal-link">Go to Peacock TV</a>
+        </div>
+    </div>
+    
+    <div class="platform-modal" id="fubo-modal">
+        <div class="modal-content">
+            <button class="modal-close" data-platform="fubo">&times;</button>
+            <div class="modal-header">
+                <div class="modal-icon fubo">
+                    <i class="fas fa-tv"></i>
+                </div>
+                <h2 class="modal-title">Fubo TV</h2>
+            </div>
+            <div class="modal-body">
+                <p>Fubo TV is a sports-focused live TV streaming service with extensive football coverage including Premier League, La Liga, Bundesliga, and more.</p>
+                <p><strong>Football Content:</strong> Premier League, La Liga, Bundesliga, Ligue 1, Serie A, MLS, UEFA Champions League</p>
+                <p><strong>Price:</strong> Pro: $74.99/month, Elite: $84.99/month, Premier: $94.99/month</p>
+                <p>Fubo includes sports networks like NBCSN, Fox Sports, ESPN, and beIN Sports.</p>
+            </div>
+            <a href="https://www.fubo.tv" target="_blank" class="modal-link">Go to Fubo TV</a>
+        </div>
+    </div>
+    
+    <div class="platform-modal" id="max-modal">
+        <div class="modal-content">
+            <button class="modal-close" data-platform="max">&times;</button>
+            <div class="modal-header">
+                <div class="modal-icon max">
+                    <i class="fas fa-play-circle"></i>
+                </div>
+                <h2 class="modal-title">Max (formerly HBO Max)</h2>
+            </div>
+            <div class="modal-body">
+                <p>Max (with the B/R Sports add-on) offers live sports including UEFA Champions League, Europa League, and select Serie A matches.</p>
+                <p><strong>Football Content:</strong> UEFA Champions League, UEFA Europa League, Serie A (select matches)</p>
+                <p><strong>Price:</strong> Max: $9.99-19.99/month, B/R Sports add-on: $9.99/month</p>
+                <p>Max provides live matches, highlights, and original football programming.</p>
+            </div>
+            <a href="https://www.max.com" target="_blank" class="modal-link">Go to Max</a>
+        </div>
+    </div>
+    
+    <div class="platform-modal" id="nbc-modal">
+        <div class="modal-content">
+            <button class="modal-close" data-platform="nbc">&times;</button>
+            <div class="modal-header">
+                <div class="modal-icon nbc">
+                    <i class="fas fa-globe-americas"></i>
+                </div>
+                <h2 class="modal-title">NBC Universo</h2>
+            </div>
+            <div class="modal-body">
+                <p>NBC Universo is NBC's Spanish-language cable network offering live sports coverage including Premier League matches with Spanish commentary.</p>
+                <p><strong>Football Content:</strong> Premier League (select matches), Liga MX, international friendlies</p>
+                <p><strong>Price:</strong> Part of cable/satellite packages or streaming services like Sling TV, Fubo, YouTube TV</p>
+                <p>NBC Universo provides Spanish-language coverage of Premier League matches.</p>
+            </div>
+            <a href="https://www.nbc.com/universo" target="_blank" class="modal-link">Go to NBC Universo</a>
+        </div>
+    </div>
+    
+    <div class="platform-modal" id="espn-modal">
+        <div class="modal-content">
+            <button class="modal-close" data-platform="espn">&times;</button>
+            <div class="modal-header">
+                <div class="modal-icon espn">
+                    <i class="fas fa-tv"></i>
+                </div>
+                <h2 class="modal-title">ESPN+</h2>
+            </div>
+            <div class="modal-body">
+                <p>ESPN+ is Disney's sports streaming service offering extensive football coverage including Bundesliga, FA Cup, Carabao Cup, MLS, and more.</p>
+                <p><strong>Football Content:</strong> Bundesliga, FA Cup, Carabao Cup, MLS, EFL Championship, Copa del Rey, Eredivisie</p>
+                <p><strong>Price:</strong> $10.99/month or $109.99/year (bundled with Disney+ and Hulu available)</p>
+                <p>ESPN+ includes live matches, replays, and exclusive football documentaries.</p>
+            </div>
+            <a href="https://www.espn.com/watch" target="_blank" class="modal-link">Go to ESPN+</a>
+        </div>
+    </div>
+    
+    <!-- Footer -->
+    <footer>
+        <div class="container footer-content">
+            <div class="footer-links">
+                <a href="#"><i class="fas fa-info-circle"></i> About</a>
+                <a href="#"><i class="fas fa-envelope"></i> Contact</a>
+                <a href="#"><i class="fas fa-file-contract"></i> Terms of Service</a>
+                <a href="#"><i class="fas fa-shield-alt"></i> Privacy Policy</a>
+                <a href="#"><i class="fas fa-exclamation-triangle"></i> Disclaimer</a>
+            </div>
+            <div class="copyright">
+                <div>&copy; 2023 Farhan Futbol Stream. All rights reserved.</div>
+                <div class="version">Version: 1.4 | Direct Links: Peacock, Fubo, Max, NBC Universo, ESPN+</div>
+            </div>
+        </div>
+    </footer>
+    
+    <script>
+        // Match data with platform information and direct links
+        const liveMatches = [
+            { 
+                id: 1, 
+                sport: "Football | English Premier League", 
+                time: "65:23", 
+                team1: "Manchester United", 
+                team2: "Liverpool", 
+                status: "live", 
+                platforms: ["peacock", "fubo", "nbc"],
+                links: {
+                    peacock: "https://www.peacocktv.com",
+                    fubo: "https://www.fubo.tv",
+                    nbc: "https://www.nbc.com/universo"
+                }
+            },
+            { 
+                id: 2, 
+                sport: "Football | English Premier League", 
+                time: "45:12", 
+                team1: "Chelsea", 
+                team2: "Tottenham Hotspur", 
+                status: "live", 
+                platforms: ["peacock", "fubo"],
+                links: {
+                    peacock: "https://www.peacocktv.com",
+                    fubo: "https://www.fubo.tv"
+                }
+            },
+            { 
+                id: 3, 
+                sport: "Football | English Premier League", 
+                time: "23:45", 
+                team1: "West Ham United", 
+                team2: "Everton", 
+                status: "live", 
+                platforms: ["peacock", "fubo", "nbc"],
+                links: {
+                    peacock: "https://www.peacocktv.com",
+                    fubo: "https://www.fubo.tv",
+                    nbc: "https://www.nbc.com/universo"
+                }
+            },
+            { 
+                id: 4, 
+                sport: "Football | UEFA Champions League", 
+                time: "15:30", 
+                team1: "Bayern Munich", 
+                team2: "Real Madrid", 
+                status: "live", 
+                platforms: ["max", "fubo"],
+                links: {
+                    max: "https://www.max.com",
+                    fubo: "https://www.fubo.tv"
+                }
+            },
+            { 
+                id: 5, 
+                sport: "Football | Bundesliga", 
+                time: "78:10", 
+                team1: "Borussia Dortmund", 
+                team2: "RB Leipzig", 
+                status: "live", 
+                platforms: ["espn", "fubo"],
+                links: {
+                    espn: "https://www.espn.com/watch",
+                    fubo: "https://www.fubo.tv"
+                }
+            },
+            { 
+                id: 6, 
+                sport: "Football | La Liga", 
+                time: "60:00", 
+                team1: "Barcelona", 
+                team2: "Atletico Madrid", 
+                status: "live", 
+                platforms: ["peacock", "fubo"],
+                links: {
+                    peacock: "https://www.peacocktv.com",
+                    fubo: "https://www.fubo.tv"
+                }
+            },
+            { 
+                id: 7, 
+                sport: "Football | Serie A", 
+                time: "33:20", 
+                team1: "AC Milan", 
+                team2: "Inter Milan", 
+                status: "live", 
+                platforms: ["peacock", "fubo", "max"],
+                links: {
+                    peacock: "https://www.peacocktv.com",
+                    fubo: "https://www.fubo.tv",
+                    max: "https://www.max.com"
+                }
+            },
+            { 
+                id: 8, 
+                sport: "Football | MLS", 
+                time: "55:45", 
+                team1: "LAFC", 
+                team2: "Seattle Sounders", 
+                status: "live", 
+                platforms: ["espn", "fubo"],
+                links: {
+                    espn: "https://www.espn.com/watch",
+                    fubo: "https://www.fubo.tv"
+                }
+            }
+        ];
+        
+        const upcomingMatches = [
+            { 
+                id: 9, 
+                sport: "Football | Premier League", 
+                time: "19:45", 
+                team1: "Arsenal", 
+                team2: "Manchester City", 
+                status: "upcoming", 
+                platforms: ["peacock", "fubo", "nbc"],
+                links: {
+                    peacock: "https://www.peacocktv.com",
+                    fubo: "https://www.fubo.tv",
+                    nbc: "https://www.nbc.com/universo"
+                }
+            },
+            { 
+                id: 10, 
+                sport: "Football | Premier League", 
+                time: "20:00", 
+                team1: "Brentford", 
+                team2: "Brighton", 
+                status: "upcoming", 
+                platforms: ["peacock", "fubo"],
+                links: {
+                    peacock: "https://www.peacocktv.com",
+                    fubo: "https://www.fubo.tv"
+                }
+            },
+            { 
+                id: 11, 
+                sport: "Football | Premier League", 
+                time: "20:30", 
+                team1: "Fulham", 
+                team2: "Crystal Palace", 
+                status: "upcoming", 
+                platforms: ["peacock", "fubo"],
+                links: {
+                    peacock: "https://www.peacocktv.com",
+                    fubo: "https://www.fubo.tv"
+                }
+            },
+            { 
+                id: 12, 
+                sport: "Football | UEFA Europa League", 
+                time: "21:15", 
+                team1: "AS Roma", 
+                team2: "Bayer Leverkusen", 
+                status: "upcoming", 
+                platforms: ["max", "fubo"],
+                links: {
+                    max: "https://www.max.com",
+                    fubo: "https://www.fubo.tv"
+                }
+            },
+            { 
+                id: 13, 
+                sport: "Football | Bundesliga", 
+                time: "21:30", 
+                team1: "Eintracht Frankfurt", 
+                team2: "Wolfsburg", 
+                status: "upcoming", 
+                platforms: ["espn", "fubo"],
+                links: {
+                    espn: "https://www.espn.com/watch",
+                    fubo: "https://www.fubo.tv"
+                }
+            },
+            { 
+                id: 14, 
+                sport: "Football | FA Cup", 
+                time: "22:00", 
+                team1: "Manchester United", 
+                team2: "Chelsea", 
+                status: "upcoming", 
+                platforms: ["espn", "fubo"],
+                links: {
+                    espn: "https://www.espn.com/watch",
+                    fubo: "https://www.fubo.tv"
+                }
+            },
+            { 
+                id: 15, 
+                sport: "Football | Liga MX", 
+                time: "22:45", 
+                team1: "Club America", 
+                team2: "Chivas", 
+                status: "upcoming", 
+                platforms: ["nbc", "fubo"],
+                links: {
+                    nbc: "https://www.nbc.com/universo",
+                    fubo: "https://www.fubo.tv"
+                }
+            },
+            { 
+                id: 16, 
+                sport: "Football | MLS", 
+                time: "23:00", 
+                team1: "NYCFC", 
+                team2: "Atlanta United", 
+                status: "upcoming", 
+                platforms: ["espn", "fubo"],
+                links: {
+                    espn: "https://www.espn.com/watch",
+                    fubo: "https://www.fubo.tv"
+                }
+            }
+        ];
+        
+        // Function to render matches
+        function renderMatches(matches, containerId, type) {
+            const container = document.getElementById(containerId);
+            container.innerHTML = '';
+            
+            matches.forEach(match => {
+                const matchCard = document.createElement('div');
+                matchCard.className = `match-card ${type}`;
+                matchCard.dataset.id = match.id;
+                
+                const isLive = type === 'live';
+                
+                // Generate platform badges HTML
+                let platformBadgesHTML = '';
+                match.platforms.forEach(platform => {
+                    let platformName = '';
+                    let platformIcon = '';
+                    
+                    switch(platform) {
+                        case 'peacock':
+                            platformName = 'Peacock';
+                            platformIcon = 'fa-feather-alt';
+                            break;
+                        case 'fubo':
+                            platformName = 'Fubo';
+                            platformIcon = 'fa-tv';
+                            break;
+                        case 'max':
+                            platformName = 'Max';
+                            platformIcon = 'fa-play-circle';
+                            break;
+                        case 'nbc':
+                            platformName = 'NBC';
+                            platformIcon = 'fa-globe-americas';
+                            break;
+                        case 'espn':
+                            platformName = 'ESPN';
+                            platformIcon = 'fa-tv';
+                            break;
+                    }
+                    
+                    platformBadgesHTML += `<span class="platform-badge badge-${platform}" data-platform="${platform}">
+                        <i class="fas ${platformIcon}"></i> ${platformName}
+                    </span>`;
+                });
+                
+                matchCard.innerHTML = `
+                    <div class="match-header">
+                        <div class="match-sport"><i class="fas fa-futbol"></i> ${match.sport}</div>
+                        <div class="match-time">${isLive ? match.time : `⏰ ${match.time}`}</div>
+                    </div>
+                    <div class="match-teams">
+                        <div class="team">
+                            <div class="team-logo">${match.team1.charAt(0)}</div>
+                            <div class="team-name">${match.team1}</div>
+                        </div>
+                        <div class="vs">VS</div>
+                        <div class="team">
+                            <div class="team-name">${match.team2}</div>
+                            <div class="team-logo">${match.team2.charAt(0)}</div>
+                        </div>
+                    </div>
+                    <div class="platform-badges">
+                        ${platformBadgesHTML}
+                    </div>
+                    <div class="match-status">
+                        ${isLive ? 
+                            '<div class="live-badge"><i class="fas fa-circle"></i> LIVE</div>' : 
+                            '<div class="upcoming-badge"><i class="fas fa-clock"></i> UPCOMING</div>'}
+                        <button class="watch-btn" data-id="${match.id}">
+                            ${isLive ? '<i class="fas fa-play"></i> Watch Live' : '<i class="fas fa-bell"></i> Set Reminder'}
+                        </button>
+                    </div>
+                `;
+                
+                container.appendChild(matchCard);
+            });
+        }
+        
+        // Function to update current match info with streaming links
+        function updateCurrentMatch(match) {
+            // Update match info
+            document.getElementById('current-match').textContent = `${match.team1} vs ${match.team2}`;
+            document.getElementById('current-match-info').innerHTML = `
+                <i class="fas fa-futbol"></i> ${match.sport} • 
+                ${match.status === 'live' ? '<i class="fas fa-circle" style="color: #4caf50;"></i> Live' : '<i class="fas fa-clock"></i> Upcoming'} • 
+                ${match.time}
+            `;
+            
+            // Update platform badges
+            const platformsContainer = document.getElementById('current-platforms');
+            let platformBadgesHTML = '';
+            match.platforms.forEach(platform => {
+                let platformName = '';
+                let platformIcon = '';
+                
+                switch(platform) {
+                    case 'peacock':
+                        platformName = 'Peacock';
+                        platformIcon = 'fa-feather-alt';
+                        break;
+                    case 'fubo':
+                        platformName = 'Fubo';
+                        platformIcon = 'fa-tv';
+                        break;
+                    case 'max':
+                        platformName = 'Max';
+                        platformIcon = 'fa-play-circle';
+                        break;
+                    case 'nbc':
+                        platformName = 'NBC';
+                        platformIcon = 'fa-globe-americas';
+                        break;
+                    case 'espn':
+                        platformName = 'ESPN';
+                        platformIcon = 'fa-tv';
+                        break;
+                }
+                
+                platformBadgesHTML += `<span class="platform-badge badge-${platform}" data-platform="${platform}">
+                    <i class="fas ${platformIcon}"></i> ${platformName}
+                </span>`;
+            });
+            platformsContainer.innerHTML = platformBadgesHTML;
+            
+            // Update streaming links
+            const streamLinksContainer = document.getElementById('stream-links');
+            const linksList = document.getElementById('platform-links-list');
+            let linksHTML = '';
+            
+            match.platforms.forEach(platform => {
+                let platformName = '';
+                let platformIcon = '';
+                let linkClass = '';
+                
+                switch(platform) {
+                    case 'peacock':
+                        platformName = 'Peacock TV';
+                        platformIcon = 'fa-feather-alt';
+                        linkClass = 'link-peacock';
+                        break;
+                    case 'fubo':
+                        platformName = 'Fubo TV';
+                        platformIcon = 'fa-tv';
+                        linkClass = 'link-fubo';
+                        break;
+                    case 'max':
+                        platformName = 'Max';
+                        platformIcon = 'fa-play-circle';
+                        linkClass = 'link-max';
+                        break;
+                    case 'nbc':
+                        platformName = 'NBC Universo';
+                        platformIcon = 'fa-globe-americas';
+                        linkClass = 'link-nbc';
+                        break;
+                    case 'espn':
+                        platformName = 'ESPN+';
+                        platformIcon = 'fa-tv';
+                        linkClass = 'link-espn';
+                        break;
+                }
+                
+                linksHTML += `
+                    <a href="${match.links[platform]}" target="_blank" class="platform-link-btn ${linkClass}">
+                        <i class="fas ${platformIcon}"></i> ${platformName}
+                    </a>
+                `;
+            });
+            
+            linksList.innerHTML = linksHTML;
+            streamLinksContainer.style.display = 'block';
+            
+            // Update video placeholder
+            const videoPlaceholder = document.getElementById('main-video');
+            videoPlaceholder.innerHTML = `
+                <div style="text-align: center;">
+                    <i class="fas fa-external-link-alt" style="color: #ff9800; font-size: 4rem; margin-bottom: 20px;"></i>
+                    <h3>${match.team1} vs ${match.team2}</h3>
+                    <p>Click on the streaming links below to watch this match live.</p>
+                    <div style="margin-top: 20px; padding: 12px 20px; background-color: rgba(0,0,0,0.5); border-radius: 8px; display: inline-block; border-left: 4px solid #4caf50;">
+                        <i class="fas fa-circle" style="color: #4caf50; font-size: 0.9rem; margin-right: 8px;"></i>
+                        <span style="font-weight: 600;">${match.status === 'live' ? 'LIVE' : 'UPCOMING'} ${match.time}</span>
+                    </div>
+                    <div style="margin-top: 25px; max-width: 500px; margin-left: auto; margin-right: auto;">
+                        <div class="platform-links-container">
+                            <h5>Stream this match on:</h5>
+                            <div class="platform-links">
+                                ${linksHTML}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            // Update floating player
+            document.querySelector('.floating-header span').innerHTML = `<i class="fas fa-wifi"></i> ${match.status === 'live' ? 'Live' : 'Upcoming'}: ${match.team1} vs ${match.team2}`;
+            
+            // Show notification
+            showNotification(`Selected: ${match.team1} vs ${match.team2}. Click streaming links above to watch.`);
+        }
+        
+        // Initialize matches
+        document.addEventListener('DOMContentLoaded', function() {
+            renderMatches(liveMatches, 'live-matches', 'live');
+            renderMatches(upcomingMatches, 'upcoming-matches', 'upcoming');
+            
+            // Add event listeners to watch buttons
+            document.querySelectorAll('.watch-btn').forEach(button => {
+                button.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    const matchId = this.dataset.id;
+                    const match = [...liveMatches, ...upcomingMatches].find(m => m.id == matchId);
+                    
+                    if (match) {
+                        updateCurrentMatch(match);
+                    }
+                });
+            });
+            
+            // Add event listeners to match cards
+            document.querySelectorAll('.match-card').forEach(card => {
+                card.addEventListener('click', function() {
+                    const matchId = this.dataset.id;
+                    const match = [...liveMatches, ...upcomingMatches].find(m => m.id == matchId);
+                    
+                    if (match) {
+                        updateCurrentMatch(match);
+                    }
+                });
+            });
+            
+            // Add event listeners to platform badges (click to open platform)
+            document.addEventListener('click', function(e) {
+                if (e.target.closest('.platform-badge')) {
+                    const badge = e.target.closest('.platform-badge');
+                    const platform = badge.dataset.platform;
+                    const matchId = badge.closest('.match-card')?.dataset.id;
+                    
+                    if (matchId) {
+                        const match = [...liveMatches, ...upcomingMatches].find(m => m.id == matchId);
+                        if (match && match.links[platform]) {
+                            window.open(match.links[platform], '_blank');
+                            showNotification(`Opening ${getPlatformName(platform)} for ${match.team1} vs ${match.team2}`);
+                        }
+                    }
+                }
+            });
+            
+            // Quality buttons
+            document.querySelectorAll('.quality-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    document.querySelectorAll('.quality-btn').forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                    const quality = this.textContent;
+                    showNotification(`Stream quality changed to ${quality}`);
+                });
+            });
+            
+            // Floating player toggle
+            document.getElementById('toggle-floating-player').addEventListener('click', function(e) {
+                e.preventDefault();
+                document.getElementById('floating-player').classList.toggle('active');
+                const isActive = document.getElementById('floating-player').classList.contains('active');
+                showNotification(isActive ? 'Floating player activated' : 'Floating player closed');
+            });
+            
+            // Close floating player
+            document.getElementById('close-floating').addEventListener('click', function() {
+                document.getElementById('floating-player').classList.remove('active');
+                showNotification('Floating player closed');
+            });
+            
+            // Platform links - open modals
+            document.querySelectorAll('.platform-link').forEach(link => {
+                link.addEventListener('click', function(e) {
+                    // Links already have target="_blank", so they'll open in new tab
+                    // We'll just show a notification
+                    const platform = this.querySelector('.platform-name').textContent;
+                    showNotification(`Opening ${platform} in new tab`);
+                });
+            });
+            
+            // Close modal buttons
+            document.querySelectorAll('.modal-close').forEach(button => {
+                button.addEventListener('click', function() {
+                    const platform = this.dataset.platform;
+                    document.getElementById(`${platform}-modal`).classList.remove('active');
+                });
+            });
+            
+            // Close modal when clicking outside
+            document.querySelectorAll('.platform-modal').forEach(modal => {
+                modal.addEventListener('click', function(e) {
+                    if (e.target === this) {
+                        this.classList.remove('active');
+                    }
+                });
+            });
+            
+            // Exit buttons
+            document.getElementById('exit-btn').addEventListener('click', function() {
+                if (confirm('Are you sure you want to exit Farhan Futbol Stream?')) {
+                    showNotification('Thank you for using Farhan Futbol Stream. Goodbye!', true);
+                    // In a real implementation, this might redirect or close the application
+                }
+            });
+            
+            document.getElementById('sidebar-exit-btn').addEventListener('click', function(e) {
+                e.preventDefault();
+                if (confirm('Are you sure you want to exit Farhan Futbol Stream?')) {
+                    showNotification('Thank you for using Farhan Futbol Stream. Goodbye!', true);
+                    // In a real implementation, this might redirect or close the application
+                }
+            });
+            
+            // Helper function to get platform name
+            function getPlatformName(platformCode) {
+                const names = {
+                    'peacock': 'Peacock TV',
+                    'fubo': 'Fubo TV',
+                    'max': 'Max',
+                    'nbc': 'NBC Universo',
+                    'espn': 'ESPN+'
+                };
+                return names[platformCode] || platformCode;
+            }
+            
+            // Notification function
+            function showNotification(message, isError = false) {
+                // Create notification element
+                const notification = document.createElement('div');
+                notification.style.cssText = `
+                    position: fixed;
+                    top: 20px;
+                    right: 20px;
+                    padding: 15px 20px;
+                    background: ${isError ? 'linear-gradient(to right, #f44336, #d32f2f)' : 'linear-gradient(to right, #4caf50, #388e3c)'};
+                    color: white;
+                    border-radius: 8px;
+                    box-shadow: 0 6px 15px rgba(0,0,0,0.3);
+                    z-index: 10000;
+                    font-weight: 600;
+                    display: flex;
+                    align-items: center;
+                    gap: 10px;
+                    max-width: 350px;
+                    animation: slideIn 0.3s ease-out;
+                `;
+                
+                notification.innerHTML = `
+                    <i class="fas ${isError ? 'fa-exclamation-circle' : 'fa-check-circle'}"></i>
+                    <span>${message}</span>
+                `;
+                
+                document.body.appendChild(notification);
+                
+                // Remove notification after 3 seconds
+                setTimeout(() => {
+                    notification.style.animation = 'slideOut 0.3s ease-out';
+                    setTimeout(() => {
+                        document.body.removeChild(notification);
+                    }, 300);
+                }, 3000);
+            }
+            
+            // Add keyframe animations for notifications
+            const style = document.createElement('style');
+            style.textContent = `
+                @keyframes slideIn {
+                    from { transform: translateX(100%); opacity: 0; }
+                    to { transform: translateX(0); opacity: 1; }
+                }
+                @keyframes slideOut {
+                    from { transform: translateX(0); opacity: 1; }
+                    to { transform: translateX(100%); opacity: 0; }
+                }
+            `;
+            document.head.appendChild(style);
+        });
+    </script>
+</body>
+</html>
